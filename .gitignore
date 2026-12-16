@@ -1,0 +1,33 @@
+# Java / Maven
+backend/target/
+target/
+*.class
+
+# Local H2 database files
+backend/data/
+data/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+out/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+dist/
+
+# Secrets and local config (never commit passwords or keys)
+.env
+.env.*
+backend/src/main/resources/application-local.properties
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
