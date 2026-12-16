@@ -24,7 +24,7 @@ When the design docs and the code disagree, ask the user before changing either.
 - **Back end:** Java 21, Spring Boot 4.2 (Maven), Spring Web MVC (`spring-boot-starter-webmvc`), Spring Data JPA, H2 (dev) / MySQL (demo), Validation, Lombok, DevTools. Later: Spring Security + OAuth2 Resource Server (JWT, week 4), WebSocket/STOMP (week 7), springdoc-openapi 3.x (Swagger UI).
 - **Front end:** React 19 + Vite 7 (JavaScript, not TypeScript), Tailwind CSS 4 (`@tailwindcss/vite`), Axios. Later: React Router, Zustand, @dnd-kit/core, Motion, Howler.js, Recharts, @stomp/stompjs.
 - **Tests:** JUnit 5 + AssertJ; MockMvc for API tests; JaCoCo later.
-- **CI:** GitHub Actions `.github/workflows/ci.yml` — backend `mvn -B verify`, frontend `npm ci || npm install`, `npm run lint`, `npm run build`.
+- **CI:** GitHub Actions `.github/workflows/ci.yml` — backend `./mvnw -B verify`, frontend `npm ci`, `npm run lint`, `npm run build`. If you add an npm package, commit the updated `package-lock.json` too.
 
 Spring Boot 4 note: starters are modular. Use `spring-boot-starter-webmvc` (not `-web`) and the matching test starters (`spring-boot-starter-webmvc-test`, `spring-boot-starter-data-jpa-test`, ...).
 
@@ -77,12 +77,13 @@ docs/screenshots/            images for README and PRs
 ## Current status
 
 - **Day 0 (16 Dec 2026) — done:** repo created at `github.com/MiyadurRahman/semester_survival`; back-end skeleton with `GET /api/health`; React page that calls it and shows "Server: ok"; CI green; README, licence, issue/PR templates, `.gitignore`, `.gitattributes`.
-- **Not yet done:** Maven wrapper (`mvnw`) — generate it in IntelliJ (Maven tool window → Execute Maven Goal → `wrapper:wrapper`) and commit it; `frontend/package-lock.json` — created by the first `npm install`, must be committed; GitHub labels, milestones (Week 1–8), project board, Week 1 issues; teammates added as collaborators.
+- Maven wrapper (`backend/mvnw`, `mvnw.cmd`, script-only, wrapper 3.3.4) and `frontend/package-lock.json` are committed. CI uses `./mvnw` and `npm ci`.
+- **Not yet done:** GitHub labels, milestones (Week 1–8), project board, Week 1 issues; teammates added as collaborators.
 - **Next:** Day 1–5 of the plan in `docs/design/build-guide.md` §8 (Week 1: setup and skeleton). Then Week 2: `Student`, stats, traits, living situations, `Activity` classes with tests.
 
 ## How to run
 
-- Back end: open `backend/` in IntelliJ, run `BackendApplication` (port 8080). Check http://localhost:8080/api/health. Tests: `mvn test` (or Run All Tests in IntelliJ).
+- Back end: open `backend/` in IntelliJ, run `BackendApplication` (port 8080). Check http://localhost:8080/api/health. Tests: `mvnw.cmd test` on Windows, `./mvnw test` on macOS/Linux (or Run All Tests in IntelliJ). No Maven install needed; the wrapper downloads it.
 - Front end: `cd frontend && npm install && npm run dev` (port 5173). Vite proxies `/api` and `/ws` to :8080, so no CORS config is needed in dev.
 
 ## How to help this team
